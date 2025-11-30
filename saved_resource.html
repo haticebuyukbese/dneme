@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)https://fiddle.jshell.net/_display/?editor_console=true -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title></title>
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <script type="text/javascript" src="./dummy.js"></script>
+
+
+
+    <style id="compiled-css" type="text/css">
+      body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9fc;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Başlık Alanı Stili */
+.header-alan {
+    background-color: #004d99;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 5px solid #ffcc00;
+    margin-bottom: 40px;
+}
+.header-alan h1 {
+    margin: 0;
+    font-size: 2.8em;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: text-glow 1.5s infinite alternate;
+}
+@keyframes text-glow {
+    from { color: white; }
+    to { color: #ffe082; } 
+}
+
+.header-alt-yazi {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Butonlar Alanı Stili */
+.buton-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+.okul-butonu {
+    flex: 1;
+    padding: 20px 25px;
+    border-radius: 12px;
+    font-size: 1.3em;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.okul-butonu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-motivasyon {
+    background-color: #66bb6a;
+    color: white;
+}
+.btn-kurallar {
+    background-color: #ef5350;
+    color: white;
+}
+
+/* İçerik Alanı Stili */
+#content {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    min-height: 400px;
+}
+
+.icerik-baslik {
+    text-align: center;
+    color: #004d99;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.madde-listesi {
+    list-style: none;
+    padding-left: 0;
+    columns: 2;
+    gap: 40px;
+}
+.madde-listesi li {
+    margin-bottom: 12px;
+    padding-left: 15px;
+    position: relative;
+}
+.madde-listesi li::before {
+    content: '✓';
+    color: #28a745; 
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Mobil Uyum */
+@media (max-width: 768px) {
+    .buton-container {
+        flex-direction: column;
+    }
+    .header-alan h1 {
+        font-size: 2.2em;
+    }
+    .madde-listesi {
+        columns: 1; 
+    }
+}
+
+      /* EOS */
+    </style>
+
+    <style type="text/css">
+      :root {
+        color-scheme: light;
+      }
+    </style>
+
+    <script id="insert"></script>
+
+      <script src="./stringify.js" charset="utf-8"></script>
+      <script>
+        const customConsole = (w) => {
+          const pushToConsole = (payload, type) => {
+            w.parent.postMessage({
+              console: {
+                payload: stringify(payload),
+                type:    type
+              }
+            }, "*")
+          }
+
+          w.onerror = (message, url, line, column) => {
+            // IMPORTANT: the line needs to correspond with the REF:LINE
+            // unfortunately this number needs to be altered every time this view is changed
+            line = line - 117
+            if (line < 0){
+              pushToConsole(message, "error")
+            } else {
+              pushToConsole(`[Line ${line}] ${message}`, "error")
+              // pushToConsole(`[${line}:${column}] ${message}`, "error")
+            }
+          }
+
+          let console = (function(systemConsole){
+            return {
+              log: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "log")
+                systemConsole.log.apply(this, args)
+              },
+              info: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "info")
+                systemConsole.info.apply(this, args)
+              },
+              warn: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "warn")
+                systemConsole.warn.apply(this, args)
+              },
+              error: function(){
+                let args = Array.from(arguments) // REF:LINE
+                pushToConsole(args, "error")
+                systemConsole.error.apply(this, args)
+              },
+              system: function(arg){
+                pushToConsole(arg, "system")
+              },
+              clear: function(){
+                systemConsole.clear.apply(this, {})
+              },
+              time: function(){
+                let args = Array.from(arguments)
+                systemConsole.time.apply(this, args)
+              },
+              assert: function(assertion, label){
+                if (!assertion){
+                  pushToConsole(label, "log")
+                }
+
+                let args = Array.from(arguments)
+                systemConsole.assert.apply(this, args)
+              }
+            }
+          }(window.console))
+
+          window.console = { ...window.console, ...console }
+
+          console.system("Running fiddle")
+        }
+
+        if (window.parent){
+          customConsole(window)
+        }
+      </script>
+  </head>
+  <body>
+    <header class="header-alan">
+        <h1>MERHABA! BURASI HATİCE BÜYÜKBEŞE ORTAOKULU'NUN WEB SİTESİ</h1>
+        <p class="header-alt-yazi">Geleceği şekillendiren adımlar buradan başlar.</p>
+    </header>
+
+    <div class="buton-container">
+        
+        <button class="okul-butonu btn-motivasyon" onclick="showContent(&#39;motivasyon&#39;)">
+            ✨ MOTİVASYON KÖŞESİ ✨
+        </button>
+
+        <button class="okul-butonu btn-kurallar" onclick="showContent(&#39;kurallar&#39;)">
+            📜 OKUL KURALLARI 📜
+        </button>
+    </div>
+
+    <main id="content">
+        <h2 class="icerik-baslik">📜 Okul Kurallarımız: Uyum ve Başarı İçin</h2>
+        
+            <p style="font-style: italic; font-size: 1.1em; color: #555; text-align: center; margin-bottom: 30px;">
+                Kurallarımız, güvenli ve huzurlu bir öğrenme ortamı sağlamak içindir.
+            </p>
+            <ul class="madde-listesi">
+                <li>Ders zili çaldığında sınıfta hazır bulunmak.</li>
+                <li>Okul üniformasını temiz ve düzenli giymek.</li>
+                <li>Cep telefonlarını ders saatlerinde kapalı tutmak.</li>
+                <li>Öğretmen ve idarecilere her zaman saygılı olmak.</li>
+                <li>Okul içinde koşmamak ve gürültü yapmamak.</li>
+                <li>Okulun ve başkalarının eşyalarına zarar vermemek.</li>
+                <li>Tuvaletler ve koridorlar dahil tüm alanları temiz tutmak.</li>
+                <li>Ders sırasında izinsiz konuşmamak.</li>
+                <li>Kavga ve zorbalık içeren davranışlardan kaçınmak.</li>
+                <li>Ödevleri ve projeleri zamanında teslim etmek.</li>
+                <li>Okulda sakız çiğnememek ve uygunsuz yiyecek tüketmemek.</li>
+                <li>Okul çıkış saatine kadar izinsiz ayrılmamak.</li>
+                <li>Sınıf ortamında düzeni bozacak eylemlerden kaçınmak.</li>
+                <li>Arkadaşların haklarına ve mahremiyetine saygı göstermek.</li>
+                <li>Kitap ve defterleri düzenli tutmak, ders araçlarını eksiksiz getirmek.</li>
+            </ul>
+        
+    </main>
+  <script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;95d4af946c9a4d229ea725f950960b54&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+    <script type="text/javascript">
+
+// Motivasyon ve Kurallar içeriklerini tutan nesne
+const contentData = {
+    motivasyon: {
+        title: "⭐ Motivasyon Köşesi: İnancınla Başla!",
+        html: `
+            <p style="font-style: italic; font-size: 1.1em; color: #555; text-align: center; margin-bottom: 30px;">
+                Başarıya ulaşmak için ihtiyacın olan tüm güç, zaten senin içinde!
+            </p>
+            <ul class="madde-listesi">
+                <li>Her gün bir hedef belirle ve ona odaklan.</li>
+                <li>Hata yapmaktan korkma; hatalar öğrenme fırsatıdır.</li>
+                <li>Kendine güven: Başaracağına inan!</li>
+                <li>Zamanını iyi yönetmek, başarının anahtarıdır.</li>
+                <li>Zorluklar karşısında pes etme, sadece mola ver.</li>
+                <li>Merak etmeyi asla bırakma; merak bilgiyi getirir.</li>
+                <li>Çevrendeki pozitif insanlardan ilham al.</li>
+                <li>Küçük başarıları bile kutlamayı unutma.</li>
+                <li>Sağlıklı beslenme ve uyku, zihinsel enerjiyi artırır.</li>
+                <li>Geri bildirimleri kişisel alma, gelişim aracı olarak gör.</li>
+                <li>Yapabileceğin kadarını değil, elinden gelenin en iyisini yap.</li>
+                <li>Sadece notlara değil, öğrenme sürecine değer ver.</li>
+                <li>Sınavlar bilginin değil, o anki performansın ölçüsüdür.</li>
+                <li>Arkadaşlarına destek ol, birlikte daha güçlüsünüz.</li>
+                <li>Başarısızlık bir son değil, yeni bir başlangıçtır.</li>
+            </ul>
+        `
+    },
+    kurallar: {
+        title: "📜 Okul Kurallarımız: Uyum ve Başarı İçin",
+        html: `
+            <p style="font-style: italic; font-size: 1.1em; color: #555; text-align: center; margin-bottom: 30px;">
+                Kurallarımız, güvenli ve huzurlu bir öğrenme ortamı sağlamak içindir.
+            </p>
+            <ul class="madde-listesi">
+                <li>Ders zili çaldığında sınıfta hazır bulunmak.</li>
+                <li>Okul üniformasını temiz ve düzenli giymek.</li>
+                <li>Cep telefonlarını ders saatlerinde kapalı tutmak.</li>
+                <li>Öğretmen ve idarecilere her zaman saygılı olmak.</li>
+                <li>Okul içinde koşmamak ve gürültü yapmamak.</li>
+                <li>Okulun ve başkalarının eşyalarına zarar vermemek.</li>
+                <li>Tuvaletler ve koridorlar dahil tüm alanları temiz tutmak.</li>
+                <li>Ders sırasında izinsiz konuşmamak.</li>
+                <li>Kavga ve zorbalık içeren davranışlardan kaçınmak.</li>
+                <li>Ödevleri ve projeleri zamanında teslim etmek.</li>
+                <li>Okulda sakız çiğnememek ve uygunsuz yiyecek tüketmemek.</li>
+                <li>Okul çıkış saatine kadar izinsiz ayrılmamak.</li>
+                <li>Sınıf ortamında düzeni bozacak eylemlerden kaçınmak.</li>
+                <li>Arkadaşların haklarına ve mahremiyetine saygı göstermek.</li>
+                <li>Kitap ve defterleri düzenli tutmak, ders araçlarını eksiksiz getirmek.</li>
+            </ul>
+        `
+    }
+};
+
+const contentDiv = document.getElementById('content');
+
+function showContent(section) {
+    const data = contentData[section];
+    
+    // İçeriği oluştur
+    let contentHTML = `
+        <h2 class="icerik-baslik">${data.title}</h2>
+        ${data.html}
+    `;
+    
+    // HTML'i sayfaya yerleştir
+    contentDiv.innerHTML = contentHTML;
+    
+    // Sayfayı içeriğin başlangıcına kaydır
+    contentDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+  </script>
+
+  <script>
+    // tell the embed parent frame the height of the content
+    if (window.parent && window.parent.parent){
+      window.parent.parent.postMessage(["resultsFrame", {
+        height: document.body.getBoundingClientRect().height,
+        slug: ""
+      }], "*")
+    }
+
+    // always overwrite window.name, in case users try to set it manually
+    window.name = "result"
+  </script>
+
+  <script>
+    const allLines = []
+    const cssElement = document.querySelector("#compiled-css")
+
+    window.addEventListener("message", (message) => {
+        if (message.data.console){
+          let insert = document.querySelector("#insert")
+          allLines.push(message.data.console.payload)
+          insert.innerHTML = allLines.join(";\r")
+
+          let result = eval.call(null, message.data.console.payload)
+          if (result !== undefined){
+            console.log(result)
+          }
+        }
+
+      if (message.data.css){
+        cssElement.textContent = message.data.css.payload
+      }
+
+      if (message.data.html){
+        document.body.innerHTML = message.data.html.payload
+      }
+    })
+
+    if (window.parent){
+      window.parent.postMessage({loaded: true}, "*")
+    }
+  </script>
+</body></html>
